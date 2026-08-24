@@ -1,12 +1,10 @@
-# Working on this laboratory
+# Contributing to the quantitative-finance lab
 
-This is a personal research repository. The useful unit of work is a limitation, a failed specification, or a tighter check.
+Useful work is a look-ahead demonstration, a cost assumption made explicit, or a pricing check that does not treat a fitted residual as an arbitrage.
 
-1. Open or update a GitHub issue. Name the estimand, the DGP, and the mismatch.
-2. If the claim is numerical, add a test that fails on `main` before the change and passes after.
-3. Keep commits narrow. Do not bundle formatting with a scientific change.
-4. Comment invariants and failure risks, not obvious syntax.
+1. Open an issue naming the instrument, the information set, and the mismatch.
+2. Add a failing test before a numerical change.
+3. Keep commits to one pricing or backtest claim.
+4. Comment look-ahead and cost risks, not obvious syntax.
 
-Recorded failures: `docs/failures_and_corrections.md`.  
-Queue and bounds: `ROADMAP.md` and GitHub Issues.  
-Checks: `python -m pytest` and `.github/workflows/ci.yml`.
+See `docs/failures_and_corrections.md`, `ROADMAP.md`, and `.github/workflows/ci.yml`.

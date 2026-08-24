@@ -1,6 +1,6 @@
 # Roadmap
 
-Current as of August 2026.
+Pricing, cost, and live-market claims this library still does not make (August 2026).
 
 This repository is an analytical and educational quantitative-finance portfolio. It does not represent trading advice or professional trading performance.
 

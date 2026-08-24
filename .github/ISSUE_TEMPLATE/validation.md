@@ -1,12 +1,12 @@
 ---
-name: Validation gap
-about: A property that should be checked, or a check that is too weak
-title: "[validation] "
+name: Identity gap
+about: A pricing or risk identity that is not locked tightly enough
+title: "[check] "
 labels: ["validation"]
 ---
 
 ## Claim that is insufficiently checked
 
-## DGP or identity that would expose the gap
+## Shock, tenor, or cost path that would expose the gap
 
-## Proposed check
+## Proposed numerical check

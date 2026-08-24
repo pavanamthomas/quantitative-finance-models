@@ -1,14 +1,14 @@
 ---
-name: Correction
-about: A documented failure and the correction that follows from it
+name: Model-risk correction
+about: A formula implemented correctly that still does not describe a market
 title: "[correction] "
 labels: ["correction"]
 ---
 
-## What failed
+## What the identity got right numerically
 
-## Diagnostic or counterexample
+## Why that is not live performance
 
-## Correction (estimator, specification, or interpretation)
+## Correction of interpretation
 
-## What remains unknown
+## What remains unknown without market data

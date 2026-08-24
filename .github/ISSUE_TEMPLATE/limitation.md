@@ -1,14 +1,14 @@
 ---
-name: Limitation
-about: Record a bound on what this laboratory identifies or computes
-title: "[limitation] "
+name: Pricing bound
+about: A market, cost, or live-performance claim this lab does not make
+title: "[bound] "
 labels: ["limitation"]
 ---
 
-## What is limited
+## Valuation or risk claim that is out of reach
 
-## Why this is a bound rather than a bug
+## Closed-form or simulated process involved
 
-## What would be required to go further
+## Look-ahead or cost assumption already on the page
 
-## Related tests or notes
+## What recovering a simulated parameter does not license
