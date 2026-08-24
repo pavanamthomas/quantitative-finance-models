@@ -1,1 +1,5 @@
 blank_issues_enabled: true
+contact_links:
+  - name: Pricing claims this library does not make
+    url: https://github.com/pavanamthomas/quantitative-finance-models/blob/main/ROADMAP.md
+    about: Live performance, market data, and cost assumptions still out of scope.
