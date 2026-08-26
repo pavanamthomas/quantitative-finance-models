@@ -2,25 +2,13 @@
 
 [![CI](https://github.com/pavanamthomas/quantitative-finance-models/actions/workflows/ci.yml/badge.svg)](https://github.com/pavanamthomas/quantitative-finance-models/actions)
 
-Educational quantitative-finance models covering valuation, portfolios, fixed income, derivatives, risk, and model validation.
+I keep textbook identities here so I can check them: discounting, bond price and duration, mean–variance algebra, put–call parity, a binomial tree against Black–Scholes, VaR and expected shortfall.
 
-This repository is an analytical and educational quantitative-finance portfolio. It does not represent trading advice or professional trading performance.
+The series in the scripts, tests, and notebook are **simulated**. Nothing is quoted from a market. A correct implementation of a formula does not mean the formula describes a market; that limit is written out in `MODEL_RISK_NOTES.md`. Third-party datasets are not included (`docs/data_policy.md`).
 
-The library implements textbook identities and estimators used in valuation, mean–variance algebra, linear factor illustrations, elementary derivatives pricing, and loss-quantile risk summaries. Market-like series in scripts, tests, and the notebook are **simulated** unless a quantity is obtained from a known closed form. Third-party market datasets are not included; see `docs/data_policy.md`.
+Open work is `ROADMAP.md`. Failures I keep on purpose are `docs/failures_and_corrections.md`.
 
-Related work:
-
-- Time-series estimation and forecast evaluation: [time-series-forecasting-lab](https://github.com/pavanamthomas/time-series-forecasting-lab)
-- Constrained optimisation and decision formulations: [optimization-decision-models](https://github.com/pavanamthomas/optimization-decision-models)
-
-## Methodology
-
-Identities that admit a known numerical check are tested. `MODEL_RISK_NOTES.md`
-records the further limit: a correct implementation of a formula does not
-establish that the formula describes a market. Open work is `ROADMAP.md`.
-Failures retained on purpose are `docs/failures_and_corrections.md`.
-
-## Contents
+## What is in the library
 
 | Area | Module | What is implemented |
 | --- | --- | --- |
@@ -33,9 +21,11 @@ Failures retained on purpose are `docs/failures_and_corrections.md`.
 | Volatility | `qfinmodels.volatility` | Realized volatility, rolling volatility, Gaussian GARCH(1,1) by quasi-maximum likelihood |
 | Figures | `qfinmodels.plots` | Efficient frontier, SML, payoffs, rolling volatility, duration–convexity error, VaR versus ES |
 
-Long-only portfolio constraints are optional. The unconstrained global-minimum-variance solution is the closed-form mean–variance object; non-negative weights are obtained by a bounded quadratic programme and are documented as a restriction, not as a claim about implementable mandates.
+Long-only weights are optional. The unconstrained GMV solution is the closed-form mean–variance object; non-negative weights come from a bounded quadratic programme and are a restriction, not a mandate.
 
-## Installation
+Identities with a known numerical check are tested. That is all the tests claim.
+
+## Install and run
 
 Python 3.11 or newer.
 
@@ -43,24 +33,17 @@ Python 3.11 or newer.
 python -m venv .venv
 source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -e ".[dev]"
-```
-
-Dependencies are `numpy`, `pandas`, `scipy`, `statsmodels`, `matplotlib`, and `pytest`. There is no market-data client.
-
-## Reproducing the demonstrations
-
-```bash
 python scripts/run_all.py
 pytest
 ```
 
-`scripts/run_all.py` writes figures under `figures/` using a fixed random seed. The figures directory is an output location; PNG files are not source data.
+Dependencies: `numpy`, `pandas`, `scipy`, `statsmodels`, `matplotlib`, `pytest`. There is no market-data client.
 
-The notebook `notebooks/01_fixed_income_and_risk.ipynb` walks through bond valuation, duration–convexity approximation, and loss quantiles on simulated returns, using the same methodology sequence.
+`scripts/run_all.py` writes figures under `figures/` with a fixed seed. Those PNGs are output, not source data.
+
+The notebook `notebooks/01_fixed_income_and_risk.ipynb` walks through bond valuation, duration–convexity, and loss quantiles on simulated returns.
 
 ## Tests
-
-Tests compare implementations with independently computed textbook-style numbers and with inequalities that must hold for the objects as defined:
 
 - Bond prices fall when yield rises for a fixed cash-flow schedule.
 - Annuity present value matches the closed-form geometric sum.
@@ -70,11 +53,9 @@ Tests compare implementations with independently computed textbook-style numbers
 - Expected shortfall is at least as large as VaR on the same sample and level.
 - Duration–convexity approximation error is smaller for a small yield shock than for a large shock.
 
-## What this repository is not
+## What this is not
 
-- Not a trading system, signal library, or performance track record.
-- Not a substitute for a term-structure model, a default model, or a market-risk engine.
-- Not calibrated to quoted prices. Black–Scholes and binomial values are functions of inputs you supply.
+Not a trading system, a signal library, or a performance record. Not a term-structure model, a default model, or a market-risk engine. Black–Scholes and binomial values are functions of the inputs you supply; they are not calibrated to quotes.
 
 ## Author
 
@@ -82,10 +63,4 @@ Dr. Pavanam Thomas
 GitHub: [pavanamthomas](https://github.com/pavanamthomas)  
 Email: thomaspavanam@gmail.com
 
-## Citation
-
-See `CITATION.cff`.
-
-## License
-
-Copyright 2026 Dr. Pavanam Thomas. MIT License; see `LICENSE`.
+See `CITATION.cff`. MIT License; copyright 2026 Dr. Pavanam Thomas, `LICENSE`.
