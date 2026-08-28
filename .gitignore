@@ -36,9 +36,5 @@ data/
 *.csv
 *.h5
 *.parquet
-.cursor/
-.claude/
-.codex/
-.aider*
 .DS_Store
 Thumbs.db
